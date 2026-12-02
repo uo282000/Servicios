@@ -10,7 +10,7 @@ s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
 puerto = int(sys.argv[1])
 # Asignarle puerto
-s.bind(("localhost", puerto))
+s.bind(("", puerto))
 
 # Ponerlo en modo pasivo
 s.listen(5)  # Máximo de clientes en la cola de espera al accept()
