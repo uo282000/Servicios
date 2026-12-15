@@ -1,0 +1,20 @@
+item({
+	[1] = {
+		[1] = "¿hola bot?";
+		["attr"] = {};
+		["name"] = "body";
+	};
+	["attr"] = {
+		["stamp_legacy"] = "20261215T22:54:37";
+		["type"] = "chat";
+		["to"] = "uo282000@ingserv123/c5a84109-3363-44f1-800e-c82c59551346";
+		["from"] = "bot@ingserv123/89b63274-f85c-4faf-9d23-1eabc679c881";
+		["id"] = "46e55494ec394d8b862b172b184f9087";
+		["stamp"] = "2026-12-15T22:54:37Z";
+		["xml:lang"] = "en";
+	};
+	["key"] = "y5ixitHD_9S8mTA3";
+	["when"] = 1797375277;
+	["with"] = "";
+	["name"] = "message";
+});
