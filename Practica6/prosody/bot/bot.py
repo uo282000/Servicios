@@ -2,6 +2,7 @@
 import ssl
 import getpass
 import logging
+import re
 from slixmpp import ClientXMPP
 
 
@@ -14,6 +15,7 @@ class MiBot(ClientXMPP):
         self.add_event_handler("chatstate_composing", self.cb_composing)
         self.add_event_handler("chatstate_paused", self.cb_paused)
         self.add_event_handler("chatstate_inactive", self.cb_inactive)
+        self.add_event_handler("changed_status", self.cb_estado)
 
     async def callback_para_session_start(self, evento):
         self.send_presence()
@@ -27,13 +29,50 @@ class MiBot(ClientXMPP):
             msg = self.Message()                      # Mensaje vacío
             msg["to"] = evento["from"]                # Al remitente
             msg["type"] = "chat"
-            if evento["body"].startswith("="):
+            # "=a%b": indica si cada número es par o impar
+            numeros = re.fullmatch(r"=\s*(\d+)\s*%\s*(\d+)\s*", evento["body"])
+            if numeros:
+                msg["body"] = self.paridad(int(numeros[1]), int(numeros[2]))
+            elif evento["body"].startswith("="):
                 # Calculadora: evalúa lo que va detrás del "=" (eval no es seguro, solo para prácticas)
                 msg["body"] = str(eval(evento["body"][1:]))
             else:
                 msg["body"] = "¿%s?" % evento["body"] # El mismo texto entre interrogantes
             msg["chat_state"] = "active"
             msg.send()
+
+    def paridad(self, a, b):
+        if a % 2 == 0 and b % 2 == 0:
+            return "los dos números son pares"
+        if a % 2 != 0 and b % 2 != 0:
+            return "los dos números son impares"
+        tipo_a = "par" if a % 2 == 0 else "impar"
+        tipo_b = "par" if b % 2 == 0 else "impar"
+        return f"{a} es {tipo_a} y {b} es {tipo_b}"
+
+    def cb_estado(self, evento):
+        # Solo nos interesan los cambios de estado del usuario test
+        if evento["from"].bare != "test@ingserv123":
+            return
+        estados = {
+            "available": "disponible",
+            "chat": "hablador",
+            "away": "ausente",
+            "xa": "en ausencia extendida",
+            "dnd": "en no molestar",
+        }
+        estado = estados.get(evento["type"])
+        if estado is None:                            # Desconexión u otras stanzas
+            return
+        texto = f"Estás {estado}"
+        if evento["status"]:                          # Mensaje de estado, si lo hay
+            texto += f": {evento['status']}"
+        msg = self.Message()
+        msg["to"] = evento["from"]
+        msg["type"] = "chat"
+        msg["body"] = texto
+        msg["chat_state"] = "active"
+        msg.send()
 
     def cb_active(self, evento):
         print(f"{evento['from'].bare} está activo")
