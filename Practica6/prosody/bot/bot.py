@@ -24,18 +24,14 @@ class MiBot(ClientXMPP):
         print(f"Que dice: {evento['body']}")
         # Solo respondemos a los mensajes de tipo chat
         if evento["type"] == "chat":
-            cuerpo = evento["body"]
-            if cuerpo.startswith("="):
-                try:
-                    respuesta = str(eval(cuerpo[1:]))   # evalúa la expresión
-                except Exception:
-                    respuesta = "Expresión no válida"
-            else:
-                respuesta = "¿%s?" % cuerpo
             msg = self.Message()                      # Mensaje vacío
             msg["to"] = evento["from"]                # Al remitente
             msg["type"] = "chat"
-            msg["body"] = respuesta     # El mismo texto entre interrogantes
+            if evento["body"].startswith("="):
+                # Calculadora: evalúa lo que va detrás del "=" (eval no es seguro, solo para prácticas)
+                msg["body"] = str(eval(evento["body"][1:]))
+            else:
+                msg["body"] = "¿%s?" % evento["body"] # El mismo texto entre interrogantes
             msg["chat_state"] = "active"
             msg.send()
 

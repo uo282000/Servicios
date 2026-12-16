@@ -2,17 +2,21 @@
 <smil title="">
 	<body>
 		<switch>
-			<video src="mp4:conejo_1100.mp4" systemLanguage="993719">
-				<param name="videoBitrate" value="131804" valuetype="data"></param>
+			<video src="mp4:conejo_1100.mp4">
+				<param name="videoBitrate" value="993719" valuetype="data"></param>
+				<param name="audioBitrate" value="131804" valuetype="data"></param>
 			</video>
-			<video src="mp4:conejo_750.mp4" systemLanguage="644274">
-				<param name="videoBitrate" value="131804" valuetype="data"></param>
+			<video src="mp4:conejo_750.mp4">
+				<param name="videoBitrate" value="644274" valuetype="data"></param>
+				<param name="audioBitrate" value="131804" valuetype="data"></param>
 			</video>
-			<video src="mp4:conejo_450.mp4" systemLanguage="344453">
-				<param name="videoBitrate" value="131804" valuetype="data"></param>
+			<video src="mp4:conejo_450.mp4">
+				<param name="videoBitrate" value="344453" valuetype="data"></param>
+				<param name="audioBitrate" value="131804" valuetype="data"></param>
 			</video>
-			<video src="mp4:conejo_300.mp4" systemLanguage="170819">
-				<param name="videoBitrate" value="131804" valuetype="data"></param>
+			<video src="mp4:conejo_300.mp4">
+				<param name="videoBitrate" value="170819" valuetype="data"></param>
+				<param name="audioBitrate" value="131804" valuetype="data"></param>
 			</video>
 		</switch>
 	</body>
